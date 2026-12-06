@@ -455,14 +455,14 @@ dialog.dt:focus,dialog.dt:focus-visible{outline:none}
 .cp:hover{border-color:var(--coral)}.cp.done{background:var(--coral);border-color:var(--coral);color:#1F1D1B}
 .cf{margin-top:72px;font-size:13px;color:var(--mute);text-align:center}
 </style>
-<footer id="contact" class="qt">
+<footer id="contact" class="ct">
   <div class="wrap">
     <div class="st rv"><span class="n disp">05</span><div><h2 class="disp">CONTACT</h2><p>연락처</p></div></div>
     <div class="cl">
       <p class="ci"><span class="l">EMAIL</span><span class="em" id="em" title="더블클릭하면 복사돼요">919yeeun@naver.com</span><span class="tip" id="tip" aria-live="polite"></span></p>
       <p class="ci"><span class="l">GITHUB</span><a href="https://github.com/yetk124">github.com/yetk124 ↗</a></p>
     </div>
-    <p class="qf">© 2026 원예은</p>
+    <p class="cf">© 2026 원예은</p>
   </div>
 </footer>
 
@@ -580,7 +580,7 @@ ${row('핵심 구현',`<ol class="cs-hl">${p.hl.map((h,i)=>`<li><span>${String(i
 ${p.tr.length?row('트러블슈팅',`<div class="cs-tr">${p.tr.map(trb).join('')}</div>`):''}
 ${pnav(p)}
 </article>`.replace(/ rv\b|\brv /g,'');
-document.getElementById('pjs').innerHTML=P.map((p,i)=>`<a class="cd rv" href="#${p.id}"><span class="tape${i%3===1?' pk':''}" style="--tx:${-i*260}px;--tr:${[-3,2.5,-1.5,3,-2.5,1.8][i]}deg" aria-hidden="true"></span><div class="top"><p class="c">${p.cat}</p><p class="d">${p.period}</p></div><h3>${p.name}</h3><p class="ds">${p.ds}</p><p class="tc">${p.tc.map(t=>`<span>${t}</span>`).join('')}</p><div class="bt"><p class="r">${p.rl} · ${p.meta.split(' · ')[0]}</p><div class="qr"><span class="stt${p.live?' on':''}"><i></i>${p.status}</span><span class="go" aria-hidden="true">↗</span></div></div></a>`).join('');
+document.getElementById('pjs').innerHTML=P.map((p,i)=>`<a class="cd rv" href="#${p.id}"><span class="tape${i%3===1?' pk':''}" style="--tx:${-i*260}px;--tr:${[-3,2.5,-1.5,3,-2.5,1.8][i]}deg" aria-hidden="true"></span><div class="top"><p class="c">${p.cat}</p><p class="d">${p.period}</p></div><h3>${p.name}</h3><p class="ds">${p.ds}</p><p class="tc">${p.tc.map(t=>`<span>${t}</span>`).join('')}</p><div class="bt"><p class="r">${p.rl} · ${p.meta.split(' · ')[0]}</p><div class="rt"><span class="stt${p.live?' on':''}"><i></i>${p.status}</span><span class="go" aria-hidden="true">↗</span></div></div></a>`).join('');
 const dt=document.getElementById('dt'),dc=document.getElementById('dc');
 const openFromHash=()=>{const p=P.find(x=>'#'+x.id===location.hash);if(p){dc.innerHTML=detail(p);dc.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));if(!dt.open)dt.showModal();dt.querySelector(".dw").scrollTop=0}else if(dt.open&&!dt.classList.contains('closing'))dt.close()};
 const closeDt=()=>{if(!dt.open||dt.classList.contains('closing'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;dt.classList.add('closing');setTimeout(()=>{dt.classList.remove('closing');dt.close();if(P.some(x=>'#'+x.id===location.hash))location.hash='projects'},rm?0:300)};
