@@ -6,7 +6,7 @@
 
 기획부터 개발, 배포, 운영 데이터 분석까지 사용자 경험을 개선하는 서비스를 만듭니다.
 
-<a href="https://yetk124.github.io"><img src="https://img.shields.io/badge/Portfolio-yetk124.github.io-FF6F61?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+<a href="https://yetk124.github.io/frontend/"><img src="https://img.shields.io/badge/Portfolio-yetk124.github.io%2Ffrontend-FF6F61?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 <a href="mailto:919yeeun@naver.com"><img src="https://img.shields.io/badge/Email-919yeeun@naver.com-1F1D1B?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 <a href="https://github.com/yetk124"><img src="https://img.shields.io/badge/GitHub-yetk124-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
 
@@ -52,7 +52,7 @@
 | 🧾 | **자영업자 마진 계산 앱** | 메뉴별 실제 마진을 확인하는 모바일 웹 `제작 중` | 팀 3명 · 풀스택 | React · FastAPI · Supabase |
 | ⛪ | **[Ave · 은총성당](https://eunchong-cathedral.onrender.com)** | 3D로 둘러보는 실시간 온라인 성당 웹 | 개인 · 기획·배포 | Three.js · Express · Socket.IO |
 
-> 각 프로젝트의 화면, 아키텍처, 트러블슈팅은 **[포트폴리오 사이트](https://yetk124.github.io)** 에서 카드를 눌러 확인할 수 있어요.
+> 각 프로젝트의 화면, 아키텍처, 트러블슈팅은 **[포트폴리오 사이트](https://yetk124.github.io/frontend/)** 에서 카드를 눌러 확인할 수 있어요.
 
 <br />
 
