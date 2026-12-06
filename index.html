@@ -50,6 +50,7 @@ a{color:inherit}html{scroll-behavior:smooth;scroll-padding-top:68px}
 .hero .k{animation-delay:0s}.hero h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.hero .sub{animation-delay:.24s}.hero .cta{animation-delay:.28s}
 @keyframes up{to{transform:none}}@keyframes fadeUp{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.tilt,.cd{transform:none!important}.cs>*{opacity:1!important;transform:none!important}.hero h1 .c,.hero .k,.hero .lead,.hero .sub,.hero .cta,.scene,.st .n,.st h2,.st p{opacity:1!important;transform:none!important}.st::after{transform:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+html:has(dialog.dt[open]){overflow:hidden}html{scrollbar-gutter:stable}dialog.dt,dialog.dt *{overscroll-behavior:contain}
 </style>
 </head>
 <body>
@@ -469,6 +470,9 @@ dialog.dt:focus,dialog.dt:focus-visible{outline:none}
 </footer>
 
 <script>
+let _sy=0,_pre=null;addEventListener('click',e=>{if(e.target.closest('#pjs a[href^="#"]'))_pre=scrollY},true);const lockScroll=()=>{_sy=_pre??scrollY;_pre=null;Object.assign(document.body.style,{position:'fixed',top:-_sy+'px',left:'0',right:'0'})};
+const unlockScroll=()=>{if(document.body.style.position!=='fixed')return;Object.assign(document.body.style,{position:'',top:'',left:'',right:''});document.documentElement.style.scrollBehavior='auto';scrollTo(0,_sy);requestAnimationFrame(()=>{scrollTo(0,_sy);document.documentElement.style.scrollBehavior=''})};
+
 {
 const P=[
 {id:'momopang',tint:'#F1ECFF',arch:'img/arch-momo.webp',ds:'통화하며 함께하는 2인 미니게임 모바일 웹(PWA)',rl2:'풀스택 · 운영 중',tc:['React','TypeScript','Zustand','Supabase','Vercel'],cat:'실시간 게임',rl:'풀스택',meta:'개인 프로젝트 · 운영 중',no:'01',name:'모모팡',tg:'통화하며 함께하는 실시간 2인 미니게임',kind:'개인 · 풀스택',period:'2026.11 – 12',status:'운영 중',live:true,
@@ -584,8 +588,8 @@ ${pnav(p)}
 </article>`.replace(/ rv\b|\brv /g,'');
 document.getElementById('pjs').innerHTML=P.map((p,i)=>`<a class="cd rv" href="#${p.id}"><span class="tape${i%3===1?' pk':''}" style="--tx:${-i*260}px;--tr:${[-3,2.5,-1.5,3,-2.5,1.8][i]}deg" aria-hidden="true"></span><div class="top"><p class="c">${p.cat}</p><p class="d">${p.period}</p></div><h3>${p.name}</h3><p class="ds">${p.ds}</p><p class="tc">${p.tc.map(t=>`<span>${t}</span>`).join('')}</p><div class="bt"><p class="r">${p.rl} · ${p.meta.split(' · ')[0]}</p><div class="rt"><span class="stt${p.live?' on':''}"><i></i>${p.status}</span><span class="go" aria-hidden="true">↗</span></div></div></a>`).join('');
 const dt=document.getElementById('dt'),dc=document.getElementById('dc');
-const openFromHash=()=>{const p=P.find(x=>'#'+x.id===location.hash);if(p){dc.innerHTML=detail(p);dc.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));if(!dt.open)dt.showModal();dt.querySelector(".dw").scrollTop=0}else if(dt.open&&!dt.classList.contains('closing'))dt.close()};
-const closeDt=()=>{if(!dt.open||dt.classList.contains('closing'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;dt.classList.add('closing');setTimeout(()=>{dt.classList.remove('closing');dt.close();if(P.some(x=>'#'+x.id===location.hash))location.hash='projects'},rm?0:300)};
+const openFromHash=()=>{const p=P.find(x=>'#'+x.id===location.hash);if(p){dc.innerHTML=detail(p);dc.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));if(!dt.open){lockScroll();dt.showModal()}dt.querySelector(".dw").scrollTop=0}else if(dt.open&&!dt.classList.contains('closing'))dt.close()};
+const closeDt=()=>{if(!dt.open||dt.classList.contains('closing'))return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;dt.classList.add('closing');setTimeout(()=>{dt.classList.remove('closing');dt.close();unlockScroll();if(P.some(x=>'#'+x.id===location.hash))history.replaceState(null,'','#projects')},rm?0:300)};
 document.getElementById('dx').addEventListener('click',closeDt);
 dt.addEventListener('click',e=>{if(e.target===dt)closeDt()});
 addEventListener('keydown',e=>{if(!dt.open||e.target.closest('input,textarea'))return;const i=P.findIndex(x=>'#'+x.id===location.hash);if(i<0)return;if(e.key==='ArrowRight'){location.hash=P[(i+1)%P.length].id}else if(e.key==='ArrowLeft'){location.hash=P[(i-1+P.length)%P.length].id}});
@@ -611,6 +615,7 @@ const links=[...document.querySelectorAll('.nav a')];
 const navObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['about','education','skills','projects','contact'].forEach(id=>navObs.observe(document.getElementById(id)));
 }
+document.querySelector('dialog.dt')?.addEventListener('close',unlockScroll);
 </script>
 </body>
 </html>
