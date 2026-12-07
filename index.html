@@ -13,35 +13,81 @@
 @font-face{font-family:Anton;font-weight:400;font-display:swap;src:url(data/vendor/anton-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:JBM;font-weight:400;font-display:swap;src:url(data/vendor/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--navy:#3B3B5E;--rose:#D5B0B0;--cream:#F4F0EB}
 html,body{height:100%}
-body{background:var(--navy);color:var(--cream);font:16px/1.6 Pretendard,system-ui,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
-main{min-height:100%;min-height:100svh;max-width:1100px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,5vw,48px);display:flex;flex-direction:column;justify-content:center}
-.k{font-family:JBM,monospace;font-size:13px;letter-spacing:.06em;color:var(--rose)}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(64px,13vw,168px);line-height:.92;letter-spacing:.005em;margin:14px 0 10px;text-shadow:4px 4px 0 #2B2B47}
-.sub{font-size:clamp(16px,1.8vw,20px);color:rgba(244,240,235,.75)}
-nav{margin-top:clamp(36px,6vw,64px);border-top:1px solid rgba(244,240,235,.25)}
-a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:16px;padding:clamp(20px,3vw,30px) 4px;border-bottom:1px solid rgba(244,240,235,.25);color:inherit;text-decoration:none;transition:background .2s,padding .2s}
-a .n{font-family:JBM,monospace;font-size:14px;color:var(--rose)}
-a b{display:block;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
-a small{display:block;font-family:JBM,monospace;font-size:13px;color:rgba(244,240,235,.6);margin-top:4px;letter-spacing:.04em}
-a i{font-style:normal;font-size:26px;transition:transform .2s}
-a:hover,a:focus-visible{background:rgba(244,240,235,.06);padding-left:16px;outline:none}
-a:hover i,a:focus-visible i{transform:translateX(6px);color:var(--rose)}
-footer{margin-top:40px;font-size:13px;color:rgba(244,240,235,.5)}
-@media(max-width:520px){a{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}}
+body{font:16px/1.55 Pretendard,system-ui,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.mono{font-family:JBM,monospace;letter-spacing:.06em}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(24px,3.4vw,48px);z-index:3;pointer-events:none}
+.top b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em;color:#F4F0EB}
+.top span{font-size:12.5px;color:#8F8780}
+.h{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(24px,5vw,72px) clamp(40px,7vh,64px);color:inherit;text-decoration:none;outline:none}
+.d{background:#3B3B5E;color:#F4F0EB}
+.f{background:#F6F5F3;color:#1F1D1B}
+.pic{--w:min(380px,48%);position:absolute;top:clamp(84px,11vh,120px);right:clamp(16px,4vw,64px);width:var(--w);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pic img{transform-origin:50% 100%}
+.pic img{width:100%;height:auto;display:block}
+.d .pic img{filter:drop-shadow(0 22px 30px rgba(0,0,0,.3))}
+.f .pic img{filter:drop-shadow(0 22px 30px rgba(60,40,80,.16))}
+.f .pic{width:calc(var(--w) * .885);margin-top:-8px}
+.h:hover .pic,.h:focus-visible .pic{transform:translateY(-8px) scale(1.03)}
+.txt{position:relative;z-index:1}
+.k{font-size:12px;opacity:.7}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(60px,7.4vw,120px);line-height:.9;letter-spacing:.005em;margin:14px 0 18px}
+.d h2{text-shadow:4px 4px 0 #2B2B47}
+p.t{font-size:clamp(16px,1.3vw,18px);max-width:400px;opacity:.85}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 30px;list-style:none}
+.tags li{font-size:12.5px;padding:5px 10px;border:1px solid currentColor;opacity:.72}
+.go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid;padding-top:16px;font-weight:700;font-size:17px}
+.go i{font-style:normal;font-size:22px;transition:transform .25s}
+.h:hover .go i,.h:focus-visible .go i{transform:translateX(6px)}
+.d .go{border-color:rgba(244,240,235,.35)}.d .go i{color:#D5B0B0}
+.f .go{border-color:#E4DFD9}.f .go i{color:#FF6F61}
+.h:focus-visible .go{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ body{grid-template-columns:1fr;grid-template-rows:auto auto}
+ .top span{color:#B4B0C6}
+ .h{min-height:max(50svh,460px);padding:96px 22px 30px}
+ .f{padding-top:150px}
+ .pic{--w:clamp(170px,40vw,300px);top:64px;right:14px}
+ .f .pic{top:60px}
+ h2{font-size:clamp(48px,14vw,72px);margin:10px 0 12px}
+ p.t{font-size:15px;max-width:58%}
+ .tags{margin:14px 0 20px}
+ .go{font-size:16px}
+}
+.press .pic img{animation:squash .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes squash{0%{transform:none}28%{transform:scale(1.08,.86)}55%{transform:scale(.97,1.05)}78%{transform:scale(1.01,.98)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
- <p class="k">// PORTFOLIO</p>
- <h1>WON<br>YEEUN</h1>
- <p class="sub">원예은 포트폴리오입니다. 보고 싶은 쪽을 골라 주세요.</p>
- <nav aria-label="포트폴리오 선택">
-  <a href="./data/"><span class="n">01</span><span><b>데이터 분석가</b><small>DATA ANALYST</small></span><i aria-hidden="true">→</i></a>
-  <a href="./frontend/"><span class="n">02</span><span><b>프론트엔드</b><small>FRONTEND DEVELOPER</small></span><i aria-hidden="true">→</i></a>
- </nav>
- <footer>© 2026 WON YEEUN</footer>
-</main>
+<header class="top"><b>WON YEEUN</b><span class="mono">PORTFOLIO</span></header>
+<a class="h d" href="./data/">
+ <div class="pic"><img src="data/img/m6.webp" alt="" width="481" height="445"></div>
+ <div class="txt">
+  <span class="k mono">01 / DATA ANALYST</span>
+  <h2>DATA<br>ANALYST</h2>
+  <p class="t">질문에서 출발해, 데이터로 근거를 찾고 다음 행동을 제안합니다.</p>
+  <ul class="tags"><li>Python</li><li>SQL</li><li>BigQuery</li><li>Looker Studio</li></ul>
+  <div class="go">데이터 분석 포트폴리오 <i aria-hidden="true">→</i></div>
+ </div>
+</a>
+<a class="h f" href="./frontend/">
+ <div class="pic"><img src="assets/front-character.webp" alt="" width="760" height="747"></div>
+ <div class="txt">
+  <span class="k mono">02 / FRONTEND</span>
+  <h2>FRONT<br>END</h2>
+  <p class="t">직접 쓰고 싶은 서비스를 끝까지 만듭니다.</p>
+  <ul class="tags"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Three.js</li></ul>
+  <div class="go">프론트엔드 포트폴리오 <i aria-hidden="true">→</i></div>
+ </div>
+</a>
+<script>
+document.querySelectorAll(".h").forEach(a=>a.addEventListener("click",e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ e.preventDefault();a.classList.remove("press");void a.offsetWidth;a.classList.add("press");
+ setTimeout(()=>{location.href=a.href},440);
+}));
+addEventListener("pageshow",()=>document.querySelectorAll(".press").forEach(a=>a.classList.remove("press")));
+</script>
 </body>
 </html>
