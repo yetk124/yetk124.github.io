@@ -7,6 +7,7 @@
 기획부터 개발, 배포, 운영 데이터 분석까지 사용자 경험을 개선하는 서비스를 만듭니다.
 
 <a href="https://yetk124.github.io/frontend/"><img src="https://img.shields.io/badge/Portfolio-yetk124.github.io%2Ffrontend-FF6F61?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+<a href="https://yetk124.github.io/data/"><img src="https://img.shields.io/badge/Data%20Analyst-yetk124.github.io%2Fdata-3B3B5E?style=for-the-badge&logo=googleanalytics&logoColor=white" /></a>
 <a href="mailto:919yeeun@naver.com"><img src="https://img.shields.io/badge/Email-919yeeun@naver.com-1F1D1B?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 <a href="https://github.com/yetk124"><img src="https://img.shields.io/badge/GitHub-yetk124-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
 
@@ -67,6 +68,12 @@
 <br />
 
 ## ✨ About this site
+
+| 주소 | 내용 |
+| --- | --- |
+| [yetk124.github.io](https://yetk124.github.io) | 포트폴리오 선택 화면 |
+| [/data/](https://yetk124.github.io/data/) | 데이터 분석가 포트폴리오 |
+| [/frontend/](https://yetk124.github.io/frontend/) | 프론트엔드 포트폴리오 |
 
 - 프레임워크 없이 **HTML · CSS · JavaScript** 한 파일로 구성
 - 스크롤 등장 애니메이션 · 해시 라우팅 기반 프로젝트 상세 창 · 키보드(← →) 이동
