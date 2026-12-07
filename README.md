@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFD9D3,100:FF6F61&height=200&section=header&text=WON%20YEEUN&fontSize=64&fontColor=1F1D1B&fontAlignY=38&desc=Frontend%20Developer%20Portfolio&descSize=18&descAlignY=58&descColor=1F1D1B" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:FFD9D3,100:FF6F61&height=200&section=header&text=WON%20YEEUN&fontSize=64&fontColor=1F1D1B&fontAlignY=38&desc=Data%20Analyst%20%C2%B7%20Frontend%20Developer%20Portfolio&descSize=18&descAlignY=58&descColor=1F1D1B" width="100%" />
 
-### 직접 쓰고 싶은 서비스를 **끝까지 만드는** 프론트엔드 개발자 원예은입니다
+### 데이터 분석가 · 프론트엔드 개발자 원예은의 포트폴리오입니다
 
-기획부터 개발, 배포, 운영 데이터 분석까지 사용자 경험을 개선하는 서비스를 만듭니다.
+프론트엔드 개발로 시작해, 화면 뒤에서 사용자가 실제로 어떻게 행동하는지에 관심을 갖게 되어 데이터 분석을 공부하고 있습니다.
 
-<a href="https://yetk124.github.io/frontend/"><img src="https://img.shields.io/badge/Portfolio-yetk124.github.io%2Ffrontend-FF6F61?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 <a href="https://yetk124.github.io/data/"><img src="https://img.shields.io/badge/Data%20Analyst-yetk124.github.io%2Fdata-3B3B5E?style=for-the-badge&logo=googleanalytics&logoColor=white" /></a>
+<a href="https://yetk124.github.io/frontend/"><img src="https://img.shields.io/badge/Frontend-yetk124.github.io%2Ffrontend-FF6F61?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 <a href="mailto:919yeeun@naver.com"><img src="https://img.shields.io/badge/Email-919yeeun@naver.com-1F1D1B?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 <a href="https://github.com/yetk124"><img src="https://img.shields.io/badge/GitHub-yetk124-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
 
@@ -42,7 +42,21 @@
 
 <br />
 
-## 📂 Projects
+## 📊 Data Analysis Projects
+
+| 프로젝트 | 핵심 질문 | 형태 · 역할 | 도구 |
+| --- | --- | --- | --- |
+| **10대 익명 투표 SNS 재결제 단절 분석** | 첫 결제자는 왜 다시 사지 않고, 누구부터 다시 사게 만들 것인가? | 팀 6명 · EDA · 세분화 제안 · 개선안 발표 | MySQL · Python · BigQuery · Looker Studio |
+| **서울 반려동물 시장 변화 분석** | 반려동물 시장은 분양에서 케어로 이동하고 있는가? | 개인 · 수집부터 대시보드까지 전체 | BigQuery · Looker Studio · GCS |
+| **비결제자 행동 세분화를 통한 유료 전환 전략** | 레슨도 듣고 결제 페이지까지 온 결제 고민층은 왜 결제하지 않는가? | 팀 5명 · 결제 고민층 분석 담당 | MariaDB SQL · pandas · Seaborn |
+| **공유오피스 무료체험 결제 전환 예측** | 무료체험 기간의 행동으로 결제 고객을 구분할 수 있는가? | 팀 6명 · 전처리 · EDA · 모델링 코드 작성 · 리뷰 | pandas · CatBoost · SHAP · scikit-learn |
+| **서울 지하철 무임승차 집중 구조 분석** | 무임승차는 어느 역에, 왜, 언제 몰리는가? | 팀 6명 · 집중 역 정의 아이디어 | pandas · GeoPandas · Folium · Matplotlib |
+
+> 분석 과정, 판단 근거, 결과는 **[데이터 분석 포트폴리오](https://yetk124.github.io/data/)** 에서 프로젝트 제목을 눌러 확인할 수 있어요.
+
+<br />
+
+## 💻 Frontend Projects
 
 | | 프로젝트 | 한 줄 소개 | 역할 | 기술 |
 | :-: | --- | --- | --- | --- |
@@ -75,9 +89,9 @@
 | [/data/](https://yetk124.github.io/data/) | 데이터 분석가 포트폴리오 |
 | [/frontend/](https://yetk124.github.io/frontend/) | 프론트엔드 포트폴리오 |
 
-- 프레임워크 없이 **HTML · CSS · JavaScript** 한 파일로 구성
-- 스크롤 등장 애니메이션 · 해시 라우팅 기반 프로젝트 상세 창 · 키보드(← →) 이동
-- 반응형 레이아웃 · 다크 모드 지원
+- 두 사이트 모두 프레임워크 없이 **HTML · CSS · JavaScript** 한 파일로 구성
+- 반응형 레이아웃 · 다크 모드 지원, 글꼴·이미지는 저장소 안에 포함
+- 프로젝트 상세 창 · 키보드(← →) 이동
 - **GitHub Pages**로 배포
 
 <div align="center">
