@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>원예은 포트폴리오</title>
 <meta name="description" content="원예은 포트폴리오 — 데이터 분석가 / 프론트엔드">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3CclipPath id='c'%3E%3Cpath d='M0 4a4 4 0 0 1 4-4h8l3 3h13a4 4 0 0 1 4 4v15a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Crect width='16' height='26' fill='%233B3B5E'/%3E%3Crect x='16' width='16' height='26' fill='%23FF6F61'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:title" content="원예은 포트폴리오">
 <meta property="og:description" content="데이터 분석가 / 프론트엔드 포트폴리오">
 <style>
@@ -56,6 +57,9 @@ p.t{font-size:clamp(16px,1.3vw,18px);max-width:400px;opacity:.85}
 }
 .press .pic img{animation:squash .42s cubic-bezier(.3,.7,.3,1)}
 @keyframes squash{0%{transform:none}28%{transform:scale(1.08,.86)}55%{transform:scale(.97,1.05)}78%{transform:scale(1.01,.98)}100%{transform:none}}
+.cover{position:fixed;inset:0;z-index:10;pointer-events:none;clip-path:inset(50%);opacity:0}
+.h.dim::after{content:"";position:absolute;inset:0;background:#14142A;opacity:.45;animation:dim .3s ease-out}
+@keyframes dim{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -81,13 +85,23 @@ p.t{font-size:clamp(16px,1.3vw,18px);max-width:400px;opacity:.85}
   <div class="go">프론트엔드 포트폴리오 <i aria-hidden="true">→</i></div>
  </div>
 </a>
+<div class="cover" aria-hidden="true"></div>
 <script>
+const cover=document.querySelector(".cover");let busy=false;
 document.querySelectorAll(".h").forEach(a=>a.addEventListener("click",e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- e.preventDefault();a.classList.remove("press");void a.offsetWidth;a.classList.add("press");
- setTimeout(()=>{location.href=a.href},440);
+ e.preventDefault();if(busy)return;busy=true;
+ a.classList.remove("press");void a.offsetWidth;a.classList.add("press");
+ 
+ const W=innerWidth,H=innerHeight,c=v=>Math.max(0,Math.round(v)),r=a.getBoundingClientRect(),o=[...document.querySelectorAll(".h")].find(x=>x!==a).getBoundingClientRect();
+ cover.style.background=getComputedStyle(a).backgroundColor;
+ const to=`inset(${c(o.top)}px ${c(W-o.right)}px ${c(H-o.bottom)}px ${c(o.left)}px)`;let from;
+ if(Math.abs(o.left-r.left)>1){const x=o.left>r.left?o.left:o.right;from=`inset(${c(o.top)}px ${c(W-x)}px ${c(H-o.bottom)}px ${c(x)}px)`}
+ else{const y=o.top>r.top?o.top:o.bottom;from=`inset(${c(y)}px ${c(W-o.right)}px ${c(H-y)}px ${c(o.left)}px)`}
+ cover.animate([{clipPath:from,opacity:1},{clipPath:from,opacity:1,offset:.25},{clipPath:to,opacity:1}],{duration:740,easing:"cubic-bezier(.7,0,.2,1)",fill:"forwards"});
+ setTimeout(()=>{location.href=a.href},780);
 }));
-addEventListener("pageshow",()=>document.querySelectorAll(".press").forEach(a=>a.classList.remove("press")));
+addEventListener("pageshow",()=>{busy=false;cover.getAnimations().forEach(x=>x.cancel());document.querySelectorAll(".press,.dim").forEach(a=>a.classList.remove("press","dim"))});
 </script>
 </body>
 </html>
